@@ -38,7 +38,7 @@ We need our code to be easy to understand and work-with. Keeping the same code s
 
 - Docker-first. We deploy everything through docker containers:
  - Set appropriate return code.
- - Print usable logs to STDOUT
+ - Print usable logs to STDOUT and STDERR
  - Handle TERM/INT/HUP signals.
  - Write to user-customizable locations so users can mount those.
 - Development environments are Linux and macOS.
