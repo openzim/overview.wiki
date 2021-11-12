@@ -83,3 +83,66 @@ Frontend API consumers are built with Vue.js.
 ---
 
 Tool stack is not a religion. We follow long-term trends to gain efficiency and match real-world available skills. **Feel free to suggest different tools and workflows**.
+
+## ZIM Basics
+
+The ZIM file format ([spec](https://wiki.openzim.org/wiki/ZIM_file_format)) is a custom binary format designed for storage of online website replicas meant to be accessed offline.
+
+A ZIM file requires a ZIM reader to be used. [Kiwix](https://github.com/kiwix/) creates and distributes ZIM readers for various platforms. There are mobile ones ([iOS](https://github.com/kiwix/apple/) and [android](https://github.com/kiwix/kiwix-android)), desktop ones ([Windows/Linux](https://github.com/kiwix/kiwix-desktop) and [macOS](https://github.com/kiwix/apple/) as well as a [Javascript](https://github.com/kiwix/kiwix-js) one.
+
+The most popular one though is `kiwix-serve` which is an HTTP server serving ZIM files. It is packages in most of those readers and also available as a standalone cli version inside [kiwix-tools](https://github.com/kiwix/kiwix-tools/).
+
+Although it's technically different, you can imagine a ZIM file like a ZIP file, with entries representing files. A ZIM file is composed of many *Entries*, referred to by a *Path*. A path can be anything like `hello` or `a/b/c/report.pdf` (notice there is no `/` prefix). When a ZIM file is created, it sets which *Entry* is the *MainEntry*, which the ZIM reader is expected to open first.
+
+Entries can be of any type: PDF, video, CSS, ZIP or anything. Being designed for offline website use, it is common to have at least one HTML entry to serve as main entry. ZIM files of Wikipedia are composed of a bunch of CSS/JS entries, then one HTML entry for each article and one entry for each image in the encyclopedia.
+
+ZIM can also have *Redirect* entries that just points to other entries.
+
+In addition to those *Content Entries*, ZIM files also contains two [xapian](https://xapian.org/) indexes: one containing all the *public facing* (`FRONT_ARTICLE`) Entries and another one with a full-text index of the content used by the Search Engine.
+Scrapers have the ability to specify which Entries are *FRONT_ARTICLE* and what to feed the full-text index with.
+
+Last important kind of Entries is ***Metadata***. While does are as flexible as other entries, those are used mostly as a text key-value mapping to expose ZIM metadata. The [spec](https://wiki.openzim.org/wiki/Metadata) defines which Metadata are required (Title, Language, etc) and which other ones are expected or in-use.
+
+`Tags` Metadata for instance is relied-upon to classify ZIM files in readers: there is no other classification mechanism. See [spec](https://wiki.openzim.org/wiki/Tags) for directions on how to use them and a list of *internal* tags we use to expose per-ZIM features.
+
+Another important Metadata is the **Illustration** (used to be called *Favicon*). A mandatory 48x48 PNG image is expected at Entry `Illustration_48x48`. It's the icon that readers display.
+
+### Toolbox
+
+- [library.kiwix.org](http://library.kiwix.org/) is a kiwix-serve offering most of the ZIM files we produce. You can access those online directly.
+- [download.kiwix.org/zim](http://download.kiwix.org/zim/) is where you can download those ZIM files.
+- [download.kiwix.org/release](http://download.kiwix.org/release/) is where you can download readers and other tools.
+- `kiwix-serve` (in kiwix-tools) is a **must have** to test and inspect ZIM files.
+- `zimdump` (in zim-tools) allows you to *dump* the content of a ZIM file into a folder.
+- [libzim](https://pypi.org/project/libzim/) is the easiest way to inspect ZIM files, if you're comfortable with Python.
+
+kiwix-serve provides access to Metadata as well
+
+kiwix-tools and zim-tools are only released for Linux at the moment. Either compile it (see [kiwix-build](https://github.com/kiwix/kiwix-build)) or use Docker images from [openzim](https://hub.docker.com/orgs/openzim/repositories) and [kiwix](https://hub.docker.com/orgs/kiwix/repositories).
+
+**Read metadata of a ZIM file**
+
+Using kiwix-serve's `/meta` endpoint. ⚠️ subject to change: see [libkiwix#631](https://github.com/kiwix/libkiwix/issues/631).
+
+``` sh
+curl http://library.kiwix.org/meta?content=wikipedia_pag_all_maxi_2021-10&name=title
+curl https://dev.library.kiwix.org/meta?name=Illustration_48x48@1&content=devdocs.io_en_all_2021-05
+```
+
+Using Python libzim, via [zimscraperlib](https://pypi.org/project/zimscraperlib/)
+
+```sh
+pip install zimscraperlib
+```
+
+```py
+from zimscraperlib.zim import Archive
+zim = Archive("path/to/file.zim")
+print(zim.metadata)
+```
+
+**Extract ZIM content to file system**
+
+```sh
+zimdump dump --dir /data/dump /data/khanacademy_fr_kolibri_2021-11.zim
+```
