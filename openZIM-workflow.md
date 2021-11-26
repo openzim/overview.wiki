@@ -101,7 +101,7 @@ ZIM can also have *Redirect* entries that just points to other entries.
 In addition to those *Content Entries*, ZIM files also contains two [xapian](https://xapian.org/) indexes: one containing all the *public facing* (`FRONT_ARTICLE`) Entries and another one with a full-text index of the content used by the Search Engine.
 Scrapers have the ability to specify which Entries are *FRONT_ARTICLE* and what to feed the full-text index with.
 
-Last important kind of Entries is ***Metadata***. While does are as flexible as other entries, those are used mostly as a text key-value mapping to expose ZIM metadata. The [spec](https://wiki.openzim.org/wiki/Metadata) defines which Metadata are required (Title, Language, etc) and which other ones are expected or in-use.
+Last important kind of Entries is ***Metadata***. While they are as flexible as other entries, those are used mostly as a text key-value mapping to expose ZIM metadata. The [spec](https://wiki.openzim.org/wiki/Metadata) defines which Metadata are required (Title, Language, etc) and which other ones are expected or in-use.
 
 `Tags` Metadata for instance is relied-upon to classify ZIM files in readers: there is no other classification mechanism. See [spec](https://wiki.openzim.org/wiki/Tags) for directions on how to use them and a list of *internal* tags we use to expose per-ZIM features.
 
