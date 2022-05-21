@@ -38,3 +38,11 @@ Format: **`{Name}[_{flavour}]_{period}.zim`**
 | `period` | A short, slug-like string indicating the *selection* over the *project* | `2019-03`, `2022-12` |
 
 - `^1`: It doesn't need to be be the same as the `Name` metadata but requirements are the same.
+
+## Zimfarm
+
+Depending on the scraper, setting the `Name` metadata in the Zimfarm can be mandatory (follow above instructions) or optional. When optional, the scraper usually properly sets it according to the convention. Should it not, open a ticket on the scraper repo and set it manually in the recipe until it is fixed.
+
+Filenames are also optional in the Zimfarm but the common behavior is to append the period-part (ex: `_2022-01` after the value of the `Name` metadata. If you customized the `Name`, make sure the filename will remain valid or set it manually.
+
+**Important**: when setting filename manually, you are responsible for the whole filename, including the period part. Most scraper allow inserting a special `{period}` string that will be replaced with the year-date one. Ex: `supersite.com_en_all_{period}.zim`
