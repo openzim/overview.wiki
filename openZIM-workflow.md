@@ -7,28 +7,34 @@ Because of this and the profile of our audience, we do not need to maintain diff
 
 Our workflow is thus **mostly trunk-based**. We keep a **single stable branch** named **`master`** or **`main`** (depending on when it was created).
 
-Features and bug fixes **should respond to Issues** on github. Open one first if there's none. This is where we discuss the how and why. Although openZIM developers can sometimes be reached on [Kiwix's Slack](https://kiwixoffline.slack.com) or via [Jitsi](https://meet.jit.si/kiwix), Github issues should archive all decisions.
+Features and bug fixes **should respond to Issues** on GitHub. [[Open one first|Report a bug]] if there's none. This is where we discuss the how and why. Although openZIM developers can sometimes be reached on [Kiwix's Slack](https://kiwixoffline.slack.com) or via [Jitsi](https://meet.jit.si/kiwix), Github issues should archive all decisions.
 
-Features and fixes and are developed on separate branches. There is no naming convention for those branches.
+Features and fixes and are developed on separate branches, following the [Git Feature Branch Workflow](https://www.atlassian.com/git/tutorials/comparing-workflows/feature-branch-workflow). There is no strong naming convention for those branches, but try to short names matching the following PCRE regex `^[0-9a-z-_]+$`.
 
 Pushing to main branch is usually **not permitted**.
 
+Fixing an issue implies to respect a few rules:
+- Check there is a ticket (bug or feature request) explaining what is needed.
+- Check the ticket is not assigned to someone else.
+- Propose your solution first in a comment before starting implementing it. This should be short an high level (better non-technical). If more information is needed at this stage.
+- Once there is an agreement on your proposal, assign yourself the ticket (if not already done).
+- If you have access to the repository, push your code on a branch there instead of a fork (if you are allowed to). Reviewers frequently push to PRs to speed-up review.
+- Your commits should better be atomic and have a clear short description (less than 50 characters). Put a commit description if necessary).
+
 Code is **merged-in via reviewed Pull Requests**:
 
-- if you have access to the repository, push your code on a branch there instead of a fork. Reviewers frequently push to PRs to speed-up review.
-- you probably know who's going to review your work (the repo maintainer•s). If unsure, choose [kelson42](https://github.com/kelson42) who will reassign.
-- create a draft PR first, without requesting a review and check that all automated test/coverage/codefactor are passed. If you need assistance in getting that cleared, mention the maintainer in a PR comment.
-- once this is OK, undraft your PR and request a review. No need to mention the reviewer, she/he will be notified. PR review is a priority for openZIM maintainers. Should you not receive feedback within 3d, mention `@kelson42` on a PR comment.
-- use a concise, descriptive name for your PR.
-- if the PR not straight forward or if you derived from what was proposed in the Issue, use the PR description to summarize your work.
-- make sure to link the fixed Issues to the PR so those gets closed on PR merge.
-- include CHANGELOG entries to your PR (if there's one).
-- do not push to the branch after requesting review and before it got reviewed. If you need to, please send a PR comment first to halt the review and re-request/comment once you're done.
-- mark inline-review-comments as *resolved* once handled to ease re-reviews.
-- make sure to rebase off the main branch so it can be merged-in. don't merge main into your branch.
-- you **may** be asked to rebase your commits to clean-up the commits history.
-- merge is done by reviewer through a merge commit.
-
+- Create a draft PR first, without requesting a review and check that all automated test/coverage/codefactor are passed. If you need assistance in getting that cleared, mention the maintainer in a PR comment.
+- Once this is OK, undraft your PR and request a review. No need to mention the reviewer separatly, she/he will be notified by GitHub. PR review is a priority for openZIM maintainers. Should you not receive feedback within 3 days, mention `@kelson42` on a PR comment.
+- You probably know who's going to review your work (the repo maintainer•s). If unsure, choose [kelson42](https://github.com/kelson42) who will reassign.
+- Use a concise, descriptive name for your PR.
+- If the PR is not straight forward or if you derived from what was proposed in the Issue, use the PR description to summarize your work.
+- Make sure to link the fixed Issues to the PR so those gets closed on PR merge. Write `Fixes #1234` in the PR description.
+- Include CHANGELOG entries to your PR (if there's one).
+- Do not push to the branch after requesting review and before it got reviewed. If you need to, please send a PR comment first to halt the review and re-request/comment once you're done.
+- Mark inline-review-comments as *resolved* once handled to ease re-reviews.
+- Make sure to rebase off the main branch so it can be merged-in. Never merge main into your branch.
+- You **may** be asked to rebase your commits to clean-up the commits history.
+- Merge is done by reviewer through a merge commit.
 
 ## About your code
 
@@ -36,7 +42,7 @@ openZIM development is tailored for low-maintenance and low entry barrier as our
 
 We need our code to be easy to understand and work-with. Keeping the same code stack accross projects allows developers to work on all products and limits the skill set required to contribute. It also allows us to share bits of code, such as with [zimscraperlib](https://pypi.org/project/zimscraperlib/) and [kiwixstorage](https://pypi.org/project/kiwixstorage/).
 
-- Docker-first. We deploy everything through docker containers:
+- [Container-first](https://en.wikipedia.org/wiki/OS-level_virtualization). We deploy everything through containers:
  - Set appropriate return code.
  - Print usable logs to STDOUT and STDERR
  - Handle TERM/INT/HUP signals.
@@ -73,7 +79,7 @@ Frontend API consumers are built with Vue.js.
 - [Bootstrap](https://getbootstrap.com/) 5 for UI. [FontAwesome]() (via [vue-fontawesome](https://github.com/FortAwesome/vue-fontawesome/)) for icons.
 - [Vuejs Coding Style](https://v3.vuejs.org//style-guide/), 2 spaces, no-tab indentation (idem for HTML and CSS).
 - Public websites should be hooked to [stats.kiwix.org](https://stats.kiwix.org) via [vue-matomo](http://vuejscomponent.com/vue-matomo).
-- Docker image:
+- Container image:
  - small, alpine-based nginx serving the static build of the project (using an intermediate builder)
  - constants such as API URL should be passed via environment variables: entrypoint to write it to a JSON file read by the App.
 - We are yet to do unit-tests for frontends. Want to suggest a tool set?
