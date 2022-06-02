@@ -2,7 +2,7 @@
 
 The ticket you are going to write will be handled by an IT expert who might not know much about your personal context. For this reason, it is really important to be accurate in the way you describe your problem. The more information you can provide about a problem, the better. To be understandable by every one in the coding community, tickets must be in English. Since the project is hosted on GitHub, you will also need to create a GitHub account (a one-step thing).
 
-### Before creating a ticket: a few checks
+### Before opening a ticket
 
 Before creating a ticket, a few checks need to be done:
 + How many different problems do you concretely face? You should open only one ticket per problem. If you have *n* different  problems, then open *n* different tickets.
