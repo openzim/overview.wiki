@@ -70,6 +70,7 @@ Backend and scrapers are written in Python.
 	- concise, useful docstrings ([PEP257](https://www.python.org/dev/peps/pep-0257/)): Short summary of block on first line, details on subsequent ones if necessary. Don't duplicate signature (already done via type hints).
 	- comments on unexpected behaviors
 	- 4 spaces, no-tab indentation.
+	- if you use Visual Studio Code as an editor, you might use [these settings](https://gist.github.com/benoit74/0bf067fcf6d2068ece1bff0aef451376) (see Gist comments for details)
 - Database is PostgreSQL, with SQLAlchemy (Core + ORM) for data access and Alembic for schema migrations (for the curious, more on this choice in [Python SQL tookit](Python-SQL-Toolkit.md))
 - Tests written with [pytest](https://pypi.org/project/pytest/). Coverage policy depends on projects. Scrapers are usually not unit-tested but can have full ZIM-creation runs in the CI. APIs and libs should be tested as much as possible.
 
