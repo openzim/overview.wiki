@@ -65,10 +65,12 @@ Backend and scrapers are written in Python.
 - HTTP communications using [requests](https://pypi.org/project/requests/). Keeping an eye on [httpx](https://www.python-httpx.org/).
 - Coding style:
 	- [black](https://pypi.org/project/black/), [isort](https://pypi.org/project/isort/), [Flake8](https://pypi.org/project/flake8/) are mandatory.
+	- since we use black, you have to tell isort about it (with `isort --profile black`) and adjust flake8 maximum line length (with `flake8 --max-line-length=88`)
 	- type hints and docstring unless obvious.
 	- concise, useful docstrings ([PEP257](https://www.python.org/dev/peps/pep-0257/)): Short summary of block on first line, details on subsequent ones if necessary. Don't duplicate signature (already done via type hints).
 	- comments on unexpected behaviors
 	- 4 spaces, no-tab indentation.
+- Database is PostgreSQL, with SQLAlchemy (Core + ORM) for data access and Alembic for schema migrations (for the curious, more on this choice in [Python SQL tookit](Python-SQL-Toolkit.md))
 - Tests written with [pytest](https://pypi.org/project/pytest/). Coverage policy depends on projects. Scrapers are usually not unit-tested but can have full ZIM-creation runs in the CI. APIs and libs should be tested as much as possible.
 
 ### Frontend
