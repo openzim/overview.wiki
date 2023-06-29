@@ -78,7 +78,7 @@ Backend and scrapers are written in Python.
 
 Frontend API consumers are built with Vue.js.
 
-- [VueJS](https://v3.vuejs.org/) 3, [Vue Router](https://next.router.vuejs.org) 4, [Vuex](https://next.vuex.vuejs.org/) 4 and [axios](https://axios-http.com/) for HTTP communications.
+- [VueJS](https://v3.vuejs.org/) 3, [Vue Router](https://next.router.vuejs.org) 4, [Pinia](https://pinia.vuejs.org/) 2 and [axios](https://axios-http.com/) for HTTP communications.
 - [Bootstrap](https://getbootstrap.com/) 5 for UI. [FontAwesome]() (via [vue-fontawesome](https://github.com/FortAwesome/vue-fontawesome/)) for icons.
 - [Vuejs Coding Style](https://v3.vuejs.org//style-guide/), 2 spaces, no-tab indentation (idem for HTML and CSS).
 - Public websites should be hooked to [stats.kiwix.org](https://stats.kiwix.org) via [vue-matomo](http://vuejscomponent.com/vue-matomo).
