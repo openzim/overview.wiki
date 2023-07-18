@@ -5,7 +5,7 @@ Because of this and the profile of our audience, we do not need to maintain diff
 - Internal tools remain unreleased, and are deployed continuously. Outside users are rare.
 - Scrapers are mostly used in the [Zimfarm](https://github.com/openzim/zimfarm), using pinned releases. Non-Zimfarm users are tech-savvy persons due to the nature of the tools. Should a release be problematic for their usecase, they are invited to upgrade.
 
-Our workflow is thus **mostly trunk-based**. We keep a **single stable branch** named **`master`** or **`main`** (depending on when it was created).
+Our workflow is thus **mostly trunk-based**. We keep a **single stable branch** named **`main`** (depending on when it was created).
 
 Features and bug fixes **should respond to Issues** on GitHub. [[Open one first|Report a bug]] if there's none. This is where we discuss the how and why. Although openZIM developers can sometimes be reached on [Kiwix's Slack](https://kiwixoffline.slack.com) or via [Jitsi](https://meet.jit.si/kiwix), Github issues should archive all decisions.
 
