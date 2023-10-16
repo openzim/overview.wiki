@@ -23,18 +23,39 @@ Fixing an issue implies to respect a few rules:
 
 Code is **merged-in via reviewed Pull Requests**:
 
-- Create a draft PR first, without requesting a review and check that all automated test/coverage/codefactor are passed. If you need assistance in getting that cleared, mention the maintainer in a PR comment.
-- Once this is OK, undraft your PR and request a review. No need to mention the reviewer separatly, she/he will be notified by GitHub. PR review is a priority for openZIM maintainers. Should you not receive feedback within 3 days, mention `@kelson42` on a PR comment.
-- You probably know who's going to review your work (the repo maintainer•s). If unsure, choose [kelson42](https://github.com/kelson42) who will reassign.
-- Use a concise, descriptive name for your PR.
-- If the PR is not straight forward or if you derived from what was proposed in the Issue, use the PR description to summarize your work.
-- Make sure to link the fixed Issues to the PR so those gets closed on PR merge. Write `Fixes #1234` in the PR description.
-- Include CHANGELOG entries to your PR (if there's one).
-- Do not push to the branch after requesting review and before it got reviewed. If you need to, please send a PR comment first to halt the review and re-request/comment once you're done.
-- Mark inline-review-comments as *resolved* once handled to ease re-reviews.
-- Make sure to rebase off the main branch so it can be merged-in. Never merge main into your branch.
-- You **may** be asked to rebase your commits to clean-up the commits history.
-- Merge is done by reviewer through a merge commit.
+- Create a **draft** PR first, without requesting a review
+  - Use a concise, descriptive name for your PR.
+  - If the PR is not straight forward or if your proposition is significantly different from what was proposed in the Issue, use the PR description to summarize your work.
+  - Make sure to link the fixed Issues to the PR so those gets closed on PR merge. Write `Fixes #1234` in the PR description.
+  - Include CHANGELOG entries to your PR (if there's one).
+  - Check that all automated test/coverage/codefactor are passed.
+    - If you need assistance in getting that cleared, mention the maintainer in a PR comment.
+- Once this is OK, undraft your PR and request a review.
+  - You probably know who's going to review your work (the repo maintainer•s). 
+  - If unsure, choose [kelson42](https://github.com/kelson42) who will reassign.
+  - Once review is requested, please **do not push any code change** to the branch until the maintainer has submitted its review.
+    - If you need to, please send a PR comment first to halt the review and re-request/comment once you're done.
+  - No need to mention the reviewer separately, she/he will be notified by GitHub.
+  - PR review is a priority for openZIM maintainers.
+  - Should you not receive feedback within 3 days, mention `@kelson42` on a PR comment.
+  - The reviewer will either approve
+- The reviewer will perform his duty.
+  - Conversations are usually started to discuss what needs to be.
+  - The PR author must provide feedback to all these conversations (code change and/or comments).
+  - Once feedback has been provided on all conversations, the PR author will re-request a review.
+  - It is important that the last person submitting feedback (code change and/or comments) does not mark the conversation as resolved, to ensure both parties are aligned before resolving a conversation (except if this is a clear and "easy" approval). 
+  - This also means that it is the other party responsibility to mark conversation as resolved once everyone is aligned.
+  - For instance, if the PR reviewer ask for a code change, the PR author push the code change and then the PR reviewer resolve the conversation.
+  - Should something still have to be discussed in a conversation but it is not blocking for the change to be merged, an issue must be open to track the discussion point and the conversation will be resolved (reviewer can explicitly ask the author to do it, or the author can suggest it in a conversation)
+  - Avoid to rewrite commit history until the review is finished (doing this only at the end of the review helps a lot)
+- Should your branch be outdated due to other changes on base branch:
+  - Make sure to rebase off the base branch so it can be merged-in (PR author responsibility usually).
+  - **Never** merge main into your branch.
+  - Again, prefer to do it at the end of the review to avoid confusion between what has been reviewed and what is new changes
+- Once all conversations are resolved (or if none are needed):
+  - You **may** be asked to rewrite your commits to clean-up the commits history.
+  - The reviewer will approve the PR and he will merge the branch
+  - Even if PR author is also a maintainer and could merge as well, it is the reviewer responsibility to merge, to ensure that no code is merged too soon
 
 ## About your code
 
