@@ -15,7 +15,7 @@ While not applicable to all projects (some have many UIs, many servers, ...), th
 
 Nota: this convention has been discussed in https://github.com/openzim/overview/issues/24
 
-### Assignments
+## Assignments
 
 For every new repo in openzim/kiwix/offspot organizatons, please update the list below.
 
