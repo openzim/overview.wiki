@@ -26,6 +26,8 @@ Code is **merged-in via reviewed Pull Requests**:
 - Create a **draft** PR first, without requesting a review
   - Use a concise, descriptive name for your PR.
   - If the PR is not straight forward or if your proposition is significantly different from what was proposed in the Issue, use the PR description to summarize your work.
+  - If another piece of software does not work as expected, then an issue should be open in its repository and then we should discuss if it makes sense to work on a workaround until fix is implemented.
+  - Third parties Exceptions should not be blindly silenced. If it's an expected one (Python relies on Exceptions a lot), handle it properly. If it's not, it's an opportunity to log a trace and properly shutdown releasing resources. 
   - Make sure to link the fixed Issues to the PR so those gets closed on PR merge. Write `Fixes #1234` in the PR description.
   - Include CHANGELOG entries to your PR (if there's one).
   - Check that all automated test/coverage/codefactor are passed.
