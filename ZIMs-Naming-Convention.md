@@ -25,7 +25,7 @@ Format: **`{project}_{lang}_{selection}`**
 | `selection` | A short, slug-like string indicating the *selection* over the *project* | `all`, `top`, `football` |
 
 - `^1`: Project names are exceptions; use domain names if unsure, or best, ask on Slack.
-- `^2`: `mul` is to be used for multiple-language ZIMs. Note that the `Language` metadata lists the languages (ISO-639-3) instead of using `mul`.
+- `^2`: `mul` is to be used for multiple-language ZIMs. Note that the ZIM `Language` metadata lists the languages (ISO-639-3) instead of using `mul`.
 
 ## ZIM filename
 
