@@ -14,7 +14,7 @@ This document is about **setting valid `Name` metadata and filename for openZIM-
 - Many scripts depends on the filenames to maintain the central library: build the XML library, move files to appropriate folder, evict older files, generate redirects, etc.
 - Offspot YAML catalog uses *Human IDs* that are derived from the filenames.
 
-## `Name` Metadata
+## ZIM `Name` Metadata
 
 Format: **`{project}_{lang}_{selection}`**
 
