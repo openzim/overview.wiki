@@ -35,7 +35,7 @@ Format: **`{Name}[_{flavour}]_{period}.zim`**
 |------|-------------|---------|
 | `Name` | The `Name` metadata described above^1 | `wikipedia_fr_top`, `wikihow_th_all`, `stackoverflow.com_en_all` |
 | `flavour` | Optional. One of the existing *flavour* indicating a modification of the content for size reasons | `mini`, `nopic`, `maxi` |
-| `period` | A short, slug-like string indicating the *selection* over the *project* | `2019-03`, `2022-12` |
+| `period` | The *period* when the ZIM has been created, in format YYYY-MM (year-month) | `2019-03`, `2022-12` |
 
 - `^1`: It doesn't need to be be the same as the `Name` metadata but requirements are the same.
 
