@@ -14,7 +14,7 @@ To know how to label an issue, have a look to https://help.github.com/articles/a
 
 ### Submitting Code and Documentation Changes
 
-We already have a [[few guidelines|openZIM workflow]].
+We already have [[important guidelines|openZIM code contribution workflow]].
 
 Our process for accepting changes operates by [Pull Request (PR)](https://help.github.com/articles/about-pull-requests/) and has a few steps:
 
@@ -26,7 +26,7 @@ Our process for accepting changes operates by [Pull Request (PR)](https://help.g
 
         $ git clone git@github.com:openzim/<repository-name>.git
 
-2. Once you are ready to develop an improvement, follow the [[few instructions given|openZIM workflow]].
+2. Once you are ready to develop an improvement, follow the [[instructions given|openZIM code contribution workflow]].
 
 
 **_Welcome on board and thank you in advance for your first contribution!_**
