@@ -18,18 +18,22 @@ This document is about **setting valid `Name` metadata and filename for openZIM-
 
 Format: **`{project}_{lang}_{selection}`**
 
+The `_` character is reserved as separator between the parts. The parts must only contain alphanums + `-` + `.` characters.
+
 | Part | Description | Example |
 |------|-------------|---------|
-| `project` | Project name or domain name^1 | `wikipedia`, `fr.stackoverflow.com` |
+| `project` | Domain name or project name ^1 | `android.stackexchange.com`, `wikipedia` |
 | `lang` | ISO-639-1 (2 chars) language code | `en`, `fr`, `zh`, `mul`^2 |
 | `selection` | A short, slug-like string indicating the *selection* over the *project* | `all`, `top`, `football` |
 
-- `^1`: Project names are exceptions; use domain names if unsure, or best, ask on Slack.
+- `^1`: Domain name by default, project names are exceptions; use domain names if unsure, or best, ask on Slack.
 - `^2`: `mul` is to be used for multiple-language ZIMs. Note that the ZIM `Language` metadata lists the languages (ISO-639-3) instead of using `mul`.
 
 ## ZIM filename
 
 Format: **`{Name}[_{flavour}]_{period}.zim`**
+
+The `_` character is reserved as separator between the parts. The parts must only contain alphanums + `-` + `.` characters.
 
 | Part | Description | Example |
 |------|-------------|---------|
