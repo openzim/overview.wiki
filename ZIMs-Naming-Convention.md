@@ -22,7 +22,7 @@ The `_` character is reserved as separator between the parts. The parts must onl
 
 | Part | Description | Example |
 |------|-------------|---------|
-| `project` | Domain name or project name ^1 | `android.stackexchange.com`, `wikipedia` |
+| `project` | Domain name (or project name) ^1 | `android.stackexchange.com`, `wikipedia` |
 | `lang` | ISO-639-1 (2 chars) language code | `en`, `fr`, `zh`, `mul`^2 |
 | `selection` | A short, slug-like string indicating the *selection* over the *project* | `all`, `top`, `football` |
 
