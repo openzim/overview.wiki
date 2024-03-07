@@ -1,6 +1,7 @@
 - When publishing a ZIM, it's important to pay attention to its metadata as those are the way other people will distinguish it from other content.
 - [Metadata](https://wiki.openzim.org/wiki/Metadata) lists the common and required metadata expected for a ZIM file.
 - **None of them needs to be unique**. ZIMs already includes an identifier (called ID that is a [UUID](https://en.wikipedia.org/wiki/UUID)) that is generated automatically during creation. It doesn't diminishes the value of the other metadata though. You still want readers to easily and confidently choose ZIMs according to those.
+- We need to ensure collisions will not happen (two different websites leading to the same ZIM Name typically) and that the user understand which source content he is downloading / using.
 - Choosing good and appropriate metadata can be difficult, but it's not what this document is about.
 
 This document is about **setting valid `Name` metadata and filename for openZIM-created ZIMs** (usually via the Zimfarm).
@@ -12,7 +13,6 @@ This document is about **setting valid `Name` metadata and filename for openZIM-
 - We use `Name` metadata to match Zimfarm-produced ZIMs with *Titles* in the CMS
 - We use `Name` metadata to set the ZIM filename in most scrapers.
 - Many scripts depends on the filenames to maintain the central library: build the XML library, move files to appropriate folder, evict older files, generate redirects, etc.
-- We need to ensure name collisions will not happen and that the user understand which source content he is downloading / using.
 - Offspot YAML catalog uses *Human IDs* that are derived from the filenames.
 
 ## ZIM `Name` Metadata
