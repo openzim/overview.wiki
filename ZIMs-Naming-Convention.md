@@ -38,7 +38,11 @@ The parts must be all lowercase.
 
 Format: **`{Name}[_{flavour}]_{period}.zim`**
 
-The `_` character is reserved as separator between the parts. The parts must only contain alphanums + `-` + `.` characters.
+The `_` character is reserved as separator between the parts. 
+
+The parts must only contain alphanums or `-` or `.` characters.
+
+The filename must be all lowercase.
 
 | Part | Description | Example |
 |------|-------------|---------|
