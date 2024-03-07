@@ -18,7 +18,11 @@ This document is about **setting valid `Name` metadata and filename for openZIM-
 
 Format: **`{project}_{lang}_{selection}`**
 
-The `_` character is reserved as separator between the parts. The parts must only contain alphanums + `-` + `.` characters.
+The `_` character is reserved as separator between the parts. 
+
+The parts must only contain alphanums or `-` or `.` characters. 
+
+The parts must be all lowercase.
 
 | Part | Description | Example |
 |------|-------------|---------|
@@ -26,7 +30,7 @@ The `_` character is reserved as separator between the parts. The parts must onl
 | `lang` | ISO-639-1 (2 chars) language code | `en`, `fr`, `zh`, `mul`^2 |
 | `selection` | A short, slug-like string indicating the *selection* over the *project* | `all`, `top`, `football` |
 
-- `^1`: Domain name by default, project names are exceptions; use domain names if unsure, or best, ask on Slack.
+- `^1`: Domain name by default, project names are exceptions; use domain names if unsure, or best, ask on Slack. Should domain name could contains illegal characters for our convention, it will be encoded with Punycode, e.g. https://www.punycoder.com/)
 - `^2`: `mul` is to be used for multiple-language ZIMs. Note that the ZIM `Language` metadata lists the languages (ISO-639-3) instead of using `mul`.
 
 ## ZIM filename
