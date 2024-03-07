@@ -12,6 +12,7 @@ This document is about **setting valid `Name` metadata and filename for openZIM-
 - We use `Name` metadata to match Zimfarm-produced ZIMs with *Titles* in the CMS
 - We use `Name` metadata to set the ZIM filename in most scrapers.
 - Many scripts depends on the filenames to maintain the central library: build the XML library, move files to appropriate folder, evict older files, generate redirects, etc.
+- We need to ensure name collisions will not happen and that the user understand which source content he is downloading / using.
 - Offspot YAML catalog uses *Human IDs* that are derived from the filenames.
 
 ## ZIM `Name` Metadata
