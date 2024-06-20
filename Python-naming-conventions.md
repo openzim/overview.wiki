@@ -6,12 +6,12 @@ Exception variables should be named `exc`.
 
 Don't
 ```
-  except Exception as e
+  except Exception as e:
 ```
 
 Do
 ```
-  except Exception as exc
+  except Exception as exc:
 ```
 
 ## File path
