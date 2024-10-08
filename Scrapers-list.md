@@ -14,7 +14,7 @@ _Note_: this list might be out-dated. Check [openZIM's github repositories](http
 * [sotoki](https://github.com/openzim/sotoki) for [Stack Exchange](https://stackexchange.com/sites) projects.
 * [gutenberg](https://github.com/openzim/gutenberg) for [Project Gutenberg](http://www.gutenberg.org/).
 * [openedx](https://github.com/openzim/openedx) for MOOCs hosted on [Open edX](https://open.edx.org/) instances.
-* [kolibri2zim](https://github.com/openzim/kolibri2zim/) 
+* [kolibri2zim](https://github.com/openzim/kolibri2zim/) for [Kolibri channels](https://learningequality.org/kolibri/about-kolibri/).
 * **Archived**: [education-numerique](https://github.com/openzim/education-numerique) for [Éducation & Numérique](https://www.education-et-numerique.org/).
 
 ## Tools
