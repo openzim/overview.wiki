@@ -1,4 +1,4 @@
-_Note_: this list might be out-dated. Check [Openzim's github repositories](https://github.com/openzim) for updates.
+_Note_: this list might be out-dated. Check [openZIM's github repositories](https://github.com/openzim) for updates.
 
 # Python scrapers
 
