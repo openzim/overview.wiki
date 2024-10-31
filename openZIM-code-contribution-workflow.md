@@ -7,6 +7,8 @@ Because of this and the profile of our audience, we do not need to maintain diff
 
 Our workflow is thus **mostly trunk-based**. We keep a **single stable branch** named **`main`**.
 
+### Ticket lifecycle
+
 Features and bug fixes **should respond to Issues** on GitHub. [[Open one first|Report a bug]] if there's none. This is where we discuss the how and why. Although openZIM developers can sometimes be reached on [Kiwix's Slack](https://kiwixoffline.slack.com) or via [Jitsi](https://meet.jit.si/kiwix), Github issues should archive all decisions.
 
 Features and fixes and are developed on separate branches, following the [Git Feature Branch Workflow](https://www.atlassian.com/git/tutorials/comparing-workflows/feature-branch-workflow). There is no strong naming convention for those branches, but try to short names matching the following PCRE regex `^[0-9a-z-_]+$`.
@@ -58,6 +60,18 @@ Code is **merged-in via reviewed Pull Requests**:
   - You **may** be asked to rewrite your commits to clean-up the commits history.
   - The reviewer will approve the PR and he will merge the branch
   - Even if PR author is also a maintainer and could merge as well, it is the reviewer responsibility to merge, to ensure that no code is merged too soon
+
+#### Regressions
+
+A regression is the introduction, via a PR, of **a bug on a preexisting feature**. Trivially phrased: "it was working and it's not anymore".
+
+A regression does not have to be very bad, as such it says nothing about the level of impact of the bug. Having a regression, beside the user impact, means that the level of control around the code development process may be insufficient. Therefore, such an event is a warning. 
+
+Each regression should lead to:
+* An issue clearly identified as such, via the `regression` tag
+* Fix should be implemented in priority (ideally by the developer who has introduced it)
+* Explanation about the reason why/how it has been introduced
+* Ideally a proposal or implementation of a solution to avoid such regressions to happen again (usually via an improvement of the CI tests)
 
 ## About your code
 
