@@ -63,7 +63,7 @@ Code is **merged-in via reviewed Pull Requests**:
 
 #### Regressions
 
-A regression is the introduction, via a PR, of **a bug on a preexisting feature**. Trivially phrased: "it was working and it's not anymore".
+Trivially phrased a regression is when: "it was working and it's not anymore". Usually, such bad behavior takes its root in the code (introduction, via a PR, of a bug on a preexisting feature), but under certain circumstances it can be caused by changes in the environment (for which the code in not adapted anymore). In both case this is an impairment for the end-user.
 
 A regression does not have to be very bad, as such it says nothing about the level of impact of the bug. Having a regression, beside the user impact, means that the level of control around the code development process may be insufficient. Therefore, such an event is a warning. 
 
