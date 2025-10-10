@@ -38,6 +38,9 @@ Since we already have a "parent project", we simply want them to create a new su
 Parent project: [Kiwix](https://translatewiki.net/wiki/Translating:Kiwix)
 
 - zimit-frontend: [T375191](https://phabricator.wikimedia.org/T375191)
+- gutenberg: [T406987](https://phabricator.wikimedia.org/T406987)
+
+Do not forget to add the `affects-Kiwix-and-openZIM` tag.
 
 ## Use in Python project
 
