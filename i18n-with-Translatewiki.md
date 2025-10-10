@@ -61,3 +61,8 @@ In zimit-frontend we used [vue-i18n](https://www.npmjs.com/package/vue-i18n) pac
 
 See e.g. [zimit-frontend codebase](https://github.com/openzim/zimit-frontend/blob/main/ui/src/i18n.ts) for usage. 
 
+
+## CI Checks
+
+Zimit-frontend has a nice CI job to check consistency of translations: see `check-i18n` job in `QA` workflow.
+
