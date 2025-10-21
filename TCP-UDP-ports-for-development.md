@@ -96,4 +96,5 @@ For every new repo in openzim/kiwix/offspot organizatons, please update the list
 | offspot/dashboard | 372xx |
 | offspot/metrics | 373xx |
 | kiwix/mirrorbrain | 374xx |
+| openzim/zimit-frontend | 375xx |
 
