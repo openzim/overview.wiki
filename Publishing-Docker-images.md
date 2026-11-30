@@ -153,6 +153,19 @@ Replace the whole `steps:` block of your job with a `uses:` + `with:` + `secrets
 - [ ] if the job did more than publishing, split the rest into a separate job
 - [ ] consider adding a smoke-test job with `needs: docker-publish` that runs the published image on each platform (see [zimit](https://github.com/openzim/zimit/blob/main/.github/workflows/Publish.yml))
 
+## When it does not fit
+
+The reusable workflow checks the repository out itself, on its own runners. An image whose build needs
+files produced *earlier in the calling job* — a `npm run build` output that the Dockerfile copies from
+`./dist`, for instance — therefore cannot use it as is: the build jobs would only see a fresh checkout.
+Such a repository either keeps building and pushing in a single job with
+[`docker/login-action`](https://github.com/docker/login-action) and
+[`docker/build-push-action`](https://github.com/docker/build-push-action) directly, or publishes those
+artifacts and has the Dockerfile fetch them.
+
+Everything the Dockerfile builds itself from the source tree is fine, including multi-stage builds that
+compile a frontend: that is the common case in our scrapers.
+
 ## Reference pull requests
 
 - [openzim/overview#104](https://github.com/openzim/overview/pull/104) — the reusable workflow itself
